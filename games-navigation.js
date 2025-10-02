@@ -43,8 +43,11 @@ class GamesNavigation {
             return;
         }
         
-        // Si ya está activo, no hacer nada
-        if (gameIndex === this.currentGame) return;
+        // Si ya está activo, solo hacer scroll (sin cambiar de juego)
+        if (gameIndex === this.currentGame) {
+            this.scrollToGamesSection();
+            return;
+        }
         
         // Actualizar estado
         this.currentGame = gameIndex;
@@ -55,6 +58,14 @@ class GamesNavigation {
         
         // Opcional: detener juegos activos al cambiar
         this.stopActiveGames();
+        
+        // Scroll suave hacia la sección de juegos (después de la actualización de UI)
+        this.scrollToGamesSection();
+    }
+    
+    scrollToGamesSection() {
+        // Usar la función global más simple
+        setTimeout(scrollToGames, 100);
     }
     
     updateCarousel() {
@@ -144,10 +155,45 @@ class GamesNavigation {
     }
 }
 
+// Función simple para hacer scroll a los juegos
+function scrollToGames() {
+    console.log('scrollToGames ejecutado');
+    
+    // Buscar el elemento objetivo
+    const gamesSection = document.querySelector('.games-section');
+    const gamesCarousel = document.querySelector('.games-carousel');
+    
+    const targetElement = gamesCarousel || gamesSection;
+    
+    if (targetElement) {
+        console.log('Elemento encontrado:', targetElement.className);
+        
+        // Método directo con offset
+        const elementTop = targetElement.offsetTop;
+        const offset = 50; // 50px de margen superior
+        
+        window.scrollTo({
+            top: elementTop - offset,
+            behavior: 'smooth'
+        });
+    } else {
+        console.log('No se encontró elemento para scroll');
+    }
+}
+
 // Inicializar cuando el DOM esté listo
 document.addEventListener('DOMContentLoaded', () => {
     // Crear instancia global para poder acceder desde otros scripts
     window.gamesNavigation = new GamesNavigation();
+    
+    // Agregar event listeners adicionales para scroll
+    const gameNavButtons = document.querySelectorAll('.game-nav-btn');
+    gameNavButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            console.log('Botón de juego clickeado');
+            setTimeout(scrollToGames, 300); // Esperar a que se complete el cambio de juego
+        });
+    });
 });
 
 // Exportar para uso modular si es necesario
