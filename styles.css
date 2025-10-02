@@ -4,6 +4,10 @@
     --white: #fff;
     --black: #000;
 }
+*{
+    padding: 0;
+    margin: 0;
+}
 
 body {
     margin: 0;
@@ -46,7 +50,21 @@ body {
     transform: translateX(-50%);
     z-index: 2;
     margin-top: 20px;
+    transition: transform 0.1s ease;
+}
 
+/* Animación del indicador cuando la ruleta gira */
+.ruleta-indicador.girando {
+    animation: indicadorMovimiento 0.2s ease-in-out infinite alternate;
+}
+
+@keyframes indicadorMovimiento {
+    0% {
+        transform: translateX(-50%) rotate(-2deg);
+    }
+    100% {
+        transform: translateX(-50%) rotate(2deg);
+    }
 }
 #ruleta {
     background: var(--white);
@@ -103,22 +121,20 @@ body {
 .info-box {
     flex: 0 1 auto;
     background: transparent;
-    border-radius: 15px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
     padding: 0;
     text-align: center;
     margin-bottom: 1rem;
-    overflow: hidden;
     width: fit-content;
     height: auto;
     max-width: 100%;
 }
 .info-box img {
     width: auto;
-    height: 300px;
+    height: 400px;
     object-fit: contain;
     border-radius: 15px;
     display: block;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
 }
 .whatsapp-btn {
     display: block;

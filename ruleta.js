@@ -135,10 +135,14 @@ const girarBtn = document.getElementById('girar-btn');
 const modalRuleta = document.getElementById('modal-ruleta');
 const resultadoRuleta = document.getElementById('resultado-ruleta');
 const cerrarModalRuleta = document.getElementById('cerrar-modal-ruleta');
+const ruletaIndicador = document.querySelector('.ruleta-indicador');
 
 girarBtn.addEventListener('click', () => {
     if (ruletaGirando) return;
     ruletaGirando = true;
+    
+    // Iniciar animación del indicador
+    ruletaIndicador.classList.add('girando');
     
     // Reproducir sonido de girar
     try {
@@ -173,6 +177,9 @@ girarBtn.addEventListener('click', () => {
             requestAnimationFrame(animarRuleta);
         } else {
             ruletaGirando = false;
+            
+            // Detener animación del indicador
+            ruletaIndicador.classList.remove('girando');
             
             // Parar sonido de girar y reproducir sonido de parada
             try {
